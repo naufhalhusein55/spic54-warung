@@ -105,6 +105,7 @@
                         <a href="{{ route('dashboard') }}" class="btn">Dashboard</a>
                         <a href="{{ route('materials.index') }}" class="btn">Bahan Baku</a>
                         <a href="{{ route('products.index') }}" class="btn">Menu</a>
+                        <a href="{{ route('procurements.index') }}" class="btn">Pengadaan</a>
                     </form>
                 @else
                     <a href="{{ route('login') }}" class="btn">Masuk</a>
