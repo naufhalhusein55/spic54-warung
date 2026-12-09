@@ -102,6 +102,9 @@
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="btn">Keluar</button>
+                        <a href="{{ route('dashboard') }}" class="btn">Dashboard</a>
+                        <a href="{{ route('materials.index') }}" class="btn">Bahan Baku</a>
+                        <a href="{{ route('products.index') }}" class="btn">Menu</a>
                     </form>
                 @else
                     <a href="{{ route('login') }}" class="btn">Masuk</a>
