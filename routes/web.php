@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProcurementController;
 use App\Http\Controllers\StockLogController;
 use App\Http\Controllers\SaleController;
+use App\Http\Controllers\Api\InventoryApiController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\StockOpnameController;
 
 Route::get('/', function () {
     return auth()->check()
@@ -30,4 +33,14 @@ Route::middleware('auth')->group(function () {
     Route::resource('procurements', ProcurementController::class);
     Route::resource('stock-logs', StockLogController::class);
     Route::resource('sales', SaleController::class);
+    Route::resource('stock-opnames', StockOpnameController::class);
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+});
+
+Route::prefix('api/v1')->name('api.v1.')->group(function () {
+    Route::get('/summary', [InventoryApiController::class, 'summary'])->name('summary');
+    Route::get('/materials', [InventoryApiController::class, 'materials'])->name('materials');
+    Route::get('/products', [InventoryApiController::class, 'products'])->name('products');
+    Route::get('/stock-logs', [InventoryApiController::class, 'stockLogs'])->name('stock-logs');
+    Route::get('/sales', [InventoryApiController::class, 'sales'])->name('sales');
 });

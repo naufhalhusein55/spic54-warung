@@ -108,6 +108,8 @@
                         <a href="{{ route('procurements.index') }}" class="btn">Pengadaan</a>
                         <a href="{{ route('stock-logs.index') }}" class="btn">Pemakaian &amp; Waste</a>
                         <a href="{{ route('sales.index') }}" class="btn">Penjualan</a>
+                        <a href="{{ route('stock-opnames.index') }}" class="btn">Stock Opname</a>
+                        <a href="{{ route('reports.index') }}" class="btn">Laporan</a>
                     </form>
                 @else
                     <a href="{{ route('login') }}" class="btn">Masuk</a>
