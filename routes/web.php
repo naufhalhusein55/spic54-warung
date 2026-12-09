@@ -6,6 +6,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RawMaterialController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProcurementController;
+use App\Http\Controllers\StockLogController;
 
 Route::get('/', function () {
     return auth()->check()
@@ -26,4 +27,5 @@ Route::middleware('auth')->group(function () {
     Route::resource('materials', RawMaterialController::class);
     Route::resource('products', ProductController::class);
     Route::resource('procurements', ProcurementController::class);
+    Route::resource('stock-logs', StockLogController::class);
 });
