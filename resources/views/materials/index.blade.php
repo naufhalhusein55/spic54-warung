@@ -14,6 +14,12 @@
 
     <form method="GET" action="{{ route('materials.index') }}" style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kode, nama, atau kategori..." style="max-width: 300px;">
+        <select name="category" style="max-width: 220px;">
+    <option value="">Semua Kategori</option>
+    @foreach ($categories as $category)
+        <option value="{{ $category }}" {{ request('category') === $category ? 'selected' : '' }}>{{ $category }}</option>
+    @endforeach
+</select>
         <label style="display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 500;">
             <input type="checkbox" name="low_stock" value="1" {{ request('low_stock') ? 'checked' : '' }} style="width: auto;">
             Hanya stok menipis

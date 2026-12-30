@@ -23,13 +23,23 @@ class RawMaterialController extends Controller
             });
         }
 
+        if ($request->filled('category')) {
+            $query->where('category', $request->string('category')->toString());
+        }
+
         if ($request->boolean('low_stock')) {
             $query->whereColumn('current_stock', '<=', 'min_stock');
         }
 
         $materials = $query->orderBy('name')->paginate(10)->withQueryString();
 
-        return view('materials.index', compact('materials'));
+        $categories = RawMaterial::query()
+            ->select('category')
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category');
+
+        return view('materials.index', compact('materials', 'categories'));
     }
 
     public function create(): View
